@@ -1,0 +1,6 @@
+{
+  "name": "PIXORA",
+  "description": "A curated interactive editorial photography gallery crafted with semantic HTML5, modern CSS3, and vanilla ES6+ JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

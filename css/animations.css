@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Gallery Studio — Keyframe Animations, Shimmer Skeletons, & Scroll-Reveal System
+   ========================================================================== */
+
+@keyframes auroraFloatOne {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-2%, 8%, 0) scale(1.04) rotate(-6deg);
+  }
+}
+
+@keyframes auroraFloatTwo {
+  0% {
+    transform: translate3d(4%, 2%, 0) scale(1.02) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-9%, -6%, 0) scale(1.14) rotate(-10deg);
+  }
+  100% {
+    transform: translate3d(2%, -8%, 0) scale(1.05) rotate(8deg);
+  }
+}
+
+@keyframes auroraFloatThree {
+  0% {
+    transform: translate3d(0, 4%, 0) scale(0.96);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-5%, -5%, 0) scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(4%, 2%, 0) scale(1);
+    opacity: 0.28;
+  }
+}
+
+@keyframes collageFloatMain {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes collageFloatTop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0);
+  }
+}
+
+@keyframes collageFloatBottom {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-6px, 8px, 0);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonSheen {
+  from {
+    transform: translateX(-115%);
+  }
+  to {
+    transform: translateX(115%);
+  }
+}
+
+/* Scroll-Reveal (only activates under html.js-anim so content is never stuck hidden) */
+html.js-anim [data-reveal] {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.js-anim [data-reveal='up'] {
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js-anim [data-reveal='scale'] {
+  transform: translate3d(0, 16px, 0) scale(0.975);
+}
+
+html.js-anim [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.js-anim [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
